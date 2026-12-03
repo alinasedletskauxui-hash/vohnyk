@@ -77,7 +77,7 @@ body.lock{overflow:hidden}
 .dots{display:flex;gap:5px}.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;opacity:.9}.dots i.on{background:currentColor}
 .car{flex:1;display:flex;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:34px calc(50% - var(--cw)/2);perspective:1100px;scrollbar-width:none;min-height:calc(var(--cw)*1.37 + 80px)}
 .car::-webkit-scrollbar{display:none}
-.mc{all:unset;box-sizing:border-box;flex:none;color:#fff;width:var(--cw);aspect-ratio:3/4.1;scroll-snap-align:center;margin-inline:calc(var(--cw)*-.09);border-radius:8px;padding:14px;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 18px 40px -14px rgba(0,0,0,.65);will-change:transform;transform-origin:50% 100%}
+.mc{all:unset;box-sizing:border-box;flex:none;color:#fff;width:var(--cw);aspect-ratio:3/4.1;scroll-snap-align:center;margin-inline:calc(var(--cw)*-.09);border-radius:30px;padding:18px;display:flex;flex-direction:column;cursor:pointer;box-shadow:0 18px 40px -14px rgba(0,0,0,.65);will-change:transform;transform-origin:50% 100%}
 .mc:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .mc small{font-size:12.5px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 1px 6px rgba(0,0,0,.4)}
 .mc .fl{flex:1;display:grid;place-items:center}.mc .fl svg{width:34%;flex:none;margin:0;opacity:.9;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
@@ -96,11 +96,15 @@ body.lock{overflow:hidden}
 @keyframes rot{to{transform:rotate(360deg)}}
 .spinbtn:disabled{cursor:default}
 .hint{margin:0;color:var(--g);font-size:13.5px;text-align:center}
+/* rim cards: dark core, glowing coloured edge */
+:is(.mc,.bc,.ot).rim{--ra:color-mix(in srgb,var(--ga,#FF6D29) 78%,#1a0f0f);--rb:color-mix(in srgb,var(--gb,#ffb08a) 70%,#1a0f0f);
+ background:radial-gradient(92% 80% at 50% 56%,#0b0708 0%,#0b0708 40%,color-mix(in srgb,var(--ra) 35%,#0b0708) 62%,transparent 84%),linear-gradient(172deg,var(--rb) 0%,var(--ra) 34%,color-mix(in srgb,var(--ra) 75%,#000) 100%);
+ box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2),inset 0 2px 26px rgba(255,255,255,.22),0 24px 50px -22px rgba(0,0,0,.75)}
 /* gradients */
 .gr{position:relative;overflow:hidden;isolation:isolate;clip-path:inset(0 round var(--rad,8px));-webkit-mask-image:-webkit-radial-gradient(white,black);transform:translateZ(0)}
 .gr::before{content:"";position:absolute;inset:-22%;background:var(--gr);filter:blur(16px) saturate(.78) brightness(.78);z-index:-1}
 .gr::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 0 26px rgba(255,255,255,.12);pointer-events:none;z-index:1}
-.mc{--rad:8px}
+.mc{--rad:28px}
 /* open */
 .open{min-height:100svh;display:flex;flex-direction:column;animation:up .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(30px);opacity:0}}
@@ -109,8 +113,7 @@ body.lock{overflow:hidden}
 .otxt b{display:block;font-weight:600;font-size:clamp(20px,5.6vw,26px);letter-spacing:-.03em}
 .otxt span{color:var(--g);font-size:13.5px}
 .obody{flex:1;width:100%;max-width:900px;margin:0 auto;padding:6px max(4vw,14px) 20px}
-.bc{position:relative;isolation:isolate;overflow:hidden;width:min(480px,100%);margin:0 auto;min-height:calc(100svh - 210px);border-radius:24px;display:flex;flex-direction:column;padding:20px;background:linear-gradient(180deg,#0f0c0c 0%,#0f0c0c 38%,var(--tint,#0f0c0c) 100%);color:#fff;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -24px rgba(0,0,0,.7);clip-path:inset(0 round 24px)}
-.bc::before{content:"";position:absolute;left:-15%;right:-15%;bottom:-6%;height:72%;z-index:-2;background:var(--glow);filter:blur(16px) saturate(.8);opacity:.72}
+.bc{position:relative;isolation:isolate;overflow:hidden;width:min(480px,100%);margin:0 auto;min-height:calc(100svh - 210px);border-radius:38px;display:flex;flex-direction:column;padding:26px 24px;color:#fff}
 .bc .row{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#BABABA}
 .bc .row .dots{color:var(--o)}
 .bc h3{margin:22px 0 14px;font:600 clamp(36px,10vw,48px)/.98 'Inter Tight',sans-serif;letter-spacing:-.045em;display:flex;flex-direction:column;text-wrap:balance}
@@ -134,7 +137,7 @@ body.lock{overflow:hidden}
 .oh{font:600 clamp(26px,7vw,34px)/1.05 'Inter Tight',sans-serif;letter-spacing:-.035em;margin:44px 0 14px}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px}
 @media(min-width:720px){.ogrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.ot{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;aspect-ratio:1/1.12;border-radius:20px;padding:14px;color:#fff;border:1px solid rgba(255,255,255,.1);border-color:transparent;background:linear-gradient(#100d0d,#100d0d) padding-box,linear-gradient(155deg,color-mix(in srgb,var(--gb,#fff) 32%,transparent) 0%,color-mix(in srgb,var(--ga,#FF6D29) 24%,transparent) 30%,rgba(255,255,255,.07) 65%,rgba(255,255,255,.07) 100%) border-box}
+.ot{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;aspect-ratio:1/1.12;border-radius:28px;padding:16px;color:#fff}
 .ot .row{display:flex;justify-content:space-between;font-size:12.5px;color:#BABABA}
 .ot p{margin:10px 0 0;font-weight:600;font-size:clamp(15px,4.2vw,18px);line-height:1.2;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .ot p .dim{display:block;color:rgba(255,255,255,.45)}
@@ -301,7 +304,7 @@ const filtered=()=>SEC[sec].items.filter(p=>sec!=='sex'||(F.moods.has(p.m)&&F.le
 /* deck carousel */
 const car=$('car');
 const buildDeck=()=>{list=filtered();const s=st[sec];
- car.innerHTML=list.length?list.map((p,i)=>`<button class="mc gr" role="listitem" data-i="${i}" style="${grd(p.id)}" aria-label="Картка ${p.id+1}, сорочкою догори">
+ car.innerHTML=list.length?list.map((p,i)=>`<button class="mc rim" role="listitem" data-i="${i}" style="${glw(p.id)}" aria-label="Картка ${p.id+1}, сорочкою догори">
   <small><span>Вогник</span><span>${s.fav.has(p.id)?'♥':''}${s.tried.has(p.id)?' ✓':''}</span></small><span class="fl"></span><span class="lab">Картка ${p.id+1}</span></button>`).join(''):'<p class="empty">Під ці фільтри карт немає. Послаб фільтри.</p>';
  $('spin').disabled=!list.length;requestAnimationFrame(fan)};
 let fr=0;const fan=()=>{fr=0;const cx=car.scrollLeft+car.clientWidth/2;
@@ -325,10 +328,10 @@ const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)'
 let olist=[],cur=null;
 const bigCard=p=>{
  if(sec==='sex'){const bn=BON[Math.floor(Math.random()*BON.length)];
-  return `<article class="bc" style="${glw(p.id)}"><div class="row"><span>Картка ${p.id+1}</span>${dots(p.l)}</div><h3><span>${p.n}</span><span class="dim">${p.t.replace(/\.$/,'')}</span></h3>
+  return `<article class="bc rim" style="${glw(p.id)}"><div class="row"><span>Картка ${p.id+1}</span>${dots(p.l)}</div><h3><span>${p.n}</span><span class="dim">${p.t.replace(/\.$/,'')}</span></h3>
   <div class="txt"><span class="tag">${p.m} · ${LV[p.l-1]}</span><div class="who"><div><b>Партнер А</b>${p.a}</div><div><b>Партнер Б</b>${p.b}</div></div><p class="tip">${p.tip}</p><div class="bonus"><b>Бонус:</b> ${bn}</div></div></article>`}
- return `<article class="bc" style="${glw(p.id)}"><div class="row"><span>Картка ${p.id+1}</span><span>${SEC[sec].t}</span></div><div class="txt"><p class="task"><span>${p.x}</span><span class="dim">${p.y}</span></p></div></article>`};
-const ogrid=()=>{const s=st[sec];$('ogrid').innerHTML=olist.map(p=>`<button class="ot${p.id===cur.id?' cur':''}" data-id="${p.id}" style="${glw(p.id)}"><span class="row"><span>${p.id+1}</span><span>${s.fav.has(p.id)?'♥':''}${s.tried.has(p.id)?' ✓':''}</span></span><p>${sec==='sex'?p.n:p.x} <span class="dim">${sec==='sex'?p.t.replace(/\.$/,''):p.y}</span></p></button>`).join('')};
+ return `<article class="bc rim" style="${glw(p.id)}"><div class="row"><span>Картка ${p.id+1}</span><span>${SEC[sec].t}</span></div><div class="txt"><p class="task"><span>${p.x}</span><span class="dim">${p.y}</span></p></div></article>`};
+const ogrid=()=>{const s=st[sec];$('ogrid').innerHTML=olist.map(p=>`<button class="ot rim${p.id===cur.id?' cur':''}" data-id="${p.id}" style="${glw(p.id)}"><span class="row"><span>${p.id+1}</span><span>${s.fav.has(p.id)?'♥':''}${s.tried.has(p.id)?' ✓':''}</span></span><p>${sec==='sex'?p.n:p.x} <span class="dim">${sec==='sex'?p.t.replace(/\.$/,''):p.y}</span></p></button>`).join('')};
 const buildOpen=id=>{olist=list.some(p=>p.id===id)?list:SEC[sec].items;cur=olist.find(p=>p.id===id)||olist[0];
  $('oc').innerHTML=bigCard(cur);$('oT').textContent=SEC[sec].s;ogrid();upd()};
 const upd=()=>{const s=st[sec],i=olist.indexOf(cur);$('oS').textContent=`${SEC[sec].t} · картка ${cur.id+1} · ${i+1} з ${olist.length}`;
